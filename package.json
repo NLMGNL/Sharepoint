@@ -1,0 +1,100 @@
+{
+  "name": "sharepoint-cleanup",
+  "productName": "SharePoint Cleanup",
+  "version": "1.0.0",
+  "description": "Manage SharePoint Online, OneDrive, Teams and Microsoft 365 Groups storage and costs",
+  "main": "main.js",
+  "author": "SharePoint Cleanup",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "demo": "electron . --demo",
+    "test": "node test.js",
+    "dist:mac": "electron-builder --mac dmg --arm64 --publish never",
+    "dist:win:x64": "electron-builder --win nsis portable --x64 --publish never",
+    "dist:win:arm64": "electron-builder --win nsis portable --arm64 --publish never"
+  },
+  "dependencies": {
+    "@azure/msal-node": "^3.0.0"
+  },
+  "devDependencies": {
+    "electron": "^44.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "nl.sharepointcleanup.app",
+    "productName": "SharePoint Cleanup",
+    "copyright": "SharePoint Cleanup",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**",
+      "renderer/**",
+      "assets/**",
+      "package.json",
+      "!smoke.js",
+      "!test.js"
+    ],
+    "asar": true,
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.business",
+      "icon": "build/icon.png",
+      "minimumSystemVersion": "12.0",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist"
+    },
+    "dmg": {
+      "title": "SharePoint Cleanup",
+      "artifactName": "SharePoint-Cleanup-${version}-${arch}.${ext}",
+      "contents": [
+        {
+          "x": 150,
+          "y": 190
+        },
+        {
+          "x": 390,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ],
+      "window": {
+        "width": 540,
+        "height": 380
+      }
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SharePoint Cleanup",
+      "artifactName": "SharePoint-Cleanup-Setup-${version}-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "SharePoint-Cleanup-Portable-${version}-${arch}.${ext}"
+    }
+  }
+}
